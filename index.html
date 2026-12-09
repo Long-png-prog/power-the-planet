@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Power the Planet</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#d9f7d9;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    color:#0a5c2d;
+}
+
+.panel{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    max-width:700px;
+    margin:auto;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+button{
+    padding:12px;
+    margin:8px;
+    font-size:16px;
+    cursor:pointer;
+    border:none;
+    border-radius:10px;
+}
+
+.solar{background:#FFD54F;}
+.wind{background:#81D4FA;}
+.hydro{background:#4FC3F7;}
+.coal{background:#757575;color:white;}
+.battery{background:#A5D6A7;}
+</style>
+</head>
+
+<body>
+
+<h1>🌎 Power the Planet</h1>
+
+<div class="panel">
+
+<h2>Year: <span id="year">2025</span></h2>
+
+<p>⚡ Energy Supply: <span id="energy">50</span></p>
+<p>🌍 Climate Health: <span id="climate">100</span></p>
+<p>💰 Budget: $<span id="budget">100</span>B</p>
+
+<button class="solar" onclick="buildSolar()">☀️ Solar Farm</button>
+<button class="wind" onclick="buildWind()">💨 Wind Turbines</button>
+<button class="hydro" onclick="buildHydro()">🌊 Hydroelectric</button>
+<button class="battery" onclick="buildBattery()">🔋 Battery Storage</button>
+<button class="coal" onclick="useCoal()">🏭 Coal Plant</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+let year = 2025;
+let energy = 50;
+let climate = 100;
+let budget = 100;
+
+function update(){
+document.getElementById('year').textContent=year;
+document.getElementById('energy').textContent=energy;
+document.getElementById('climate').textContent=climate;
+document.getElementById('budget').textContent=budget;
+}
+
+function nextYear(){
+year++;
+
+if(year>=2050){
+
+if(climate>=60 && energy>=100){
+alert("🏆 You reached a sustainable future!");
+}
+else{
+alert("❌ Climate crisis worsened.");
+}
+
+location.reload();
+}
+}
+
+function buildSolar(){
+energy+=8;
+climate-=1;
+budget-=5;
+nextYear();
+update();
+}
+
+function buildWind(){
+energy+=7;
+climate-=1;
+budget-=5;
+nextYear();
+update();
+}
+
+function buildHydro(){
+energy+=10;
+climate-=2;
+budget-=7;
+nextYear();
+update();
+}
+
+function buildBattery(){
+energy+=5;
+budget-=4;
+nextYear();
+update();
+}
+
+function useCoal(){
+energy+=15;
+climate-=10;
+budget-=2;
+nextYear();
+update();
+}
+
+update();
+
+</script>
+
+</body>
+</html>
